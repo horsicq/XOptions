@@ -207,6 +207,8 @@ XOptions::GROUPID XOptions::getGroupID(ID id)
         case ID_SCAN_HIGHLIGHT:
         case ID_SCAN_SORT:
         case ID_SCAN_HIDEUNKNOWN:
+        case ID_SCAN_INCLUDE_TAGS:
+        case ID_SCAN_EXCLUDE_TAGS:
         case ID_SCAN_ENGINE:
         case ID_SCAN_ENGINE_EMPTY:
         case ID_SCAN_ENGINE_DIE_ENABLED:
@@ -788,6 +790,8 @@ QString XOptions::idToString(ID id)
         case ID_SCAN_HIGHLIGHT: sResult = QString("Scan/Highlight"); break;
         case ID_SCAN_SORT: sResult = QString("Scan/Sort"); break;
         case ID_SCAN_HIDEUNKNOWN: sResult = QString("Scan/HideUnknown"); break;
+        case ID_SCAN_INCLUDE_TAGS: sResult = QString("Scan/IncludeTags"); break;
+        case ID_SCAN_EXCLUDE_TAGS: sResult = QString("Scan/ExcludeTags"); break;
         case ID_SCAN_ENGINE:
         case ID_SCAN_ENGINE_EMPTY: sResult = QString("Scan/Engine"); break;
         case ID_SCAN_ENGINE_DIE_ENABLED: sResult = QString("Scan/Engine/Die/Enabled"); break;
