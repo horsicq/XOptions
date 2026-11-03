@@ -1111,6 +1111,12 @@ QString XOptions::getScanEngine()
         sResult = getValue(ID_SCAN_ENGINE_EMPTY).toString();
     }
 
+#ifndef USE_PEID
+    if (sResult == "peid") {
+        sResult = isValuePresent(ID_SCAN_ENGINE) ? QString("auto") : QString();
+    }
+#endif
+
     return sResult;
 }
 
@@ -1523,7 +1529,9 @@ void XOptions::setComboBox(QComboBox *pComboBox, XOptions::ID id)
         pComboBox->addItem(tr("Automatic"), "auto");
         pComboBox->addItem(QString("Detect It Easy (DiE)"), "die");
         pComboBox->addItem(QString("Nauz File Detector (NFD)"), "nfd");
+#ifdef USE_PEID
         pComboBox->addItem(QString("PEiD"), "peid");
+#endif
         // TODO: TrID
         // TODO: EXEInfoPE
         // TODO: PE Detective
@@ -1534,7 +1542,9 @@ void XOptions::setComboBox(QComboBox *pComboBox, XOptions::ID id)
         pComboBox->addItem("", "");
         pComboBox->addItem(QString("Detect It Easy (DiE)"), "die");
         pComboBox->addItem(QString("Nauz File Detector (NFD)"), "nfd");
+#ifdef USE_PEID
         pComboBox->addItem(QString("PEiD"), "peid");
+#endif
 #ifdef USE_YARA
         pComboBox->addItem(QString("Yara rules"), "yara");
 #endif
