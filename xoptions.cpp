@@ -474,7 +474,7 @@ void XOptions::load()
     if (bIsNative) {
         pSettings = new QSettings;
     } else {
-        pSettings = new QSettings(qApp->applicationDirPath() + QDir::separator() + QString("%1").arg(m_sName), QSettings::IniFormat);
+        pSettings = new QSettings(getApplicationDataPath() + QDir::separator() + m_sName, QSettings::IniFormat);
     }
 
 #ifdef QT_DEBUG
@@ -592,7 +592,7 @@ void XOptions::save()
     if (bIsNative) {
         pSettings = new QSettings;
     } else {
-        pSettings = new QSettings(qApp->applicationDirPath() + QDir::separator() + QString("%1").arg(m_sName), QSettings::IniFormat);
+        pSettings = new QSettings(getApplicationDataPath() + QDir::separator() + m_sName, QSettings::IniFormat);
     }
 
 #ifdef QT_DEBUG
