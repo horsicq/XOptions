@@ -478,7 +478,12 @@ void XOptions::load()
     if (bIsNative) {
         pSettings = new QSettings;
     } else {
-        pSettings = new QSettings(getApplicationDataPath() + QDir::separator() + m_sName, QSettings::IniFormat);
+        QString sIniFile = getApplicationDataPath() + QDir::separator() + m_sName;
+        const QString sLegacyIniFile = qApp->applicationDirPath() + QDir::separator() + m_sName;
+        if (!QFileInfo::exists(sIniFile) && QFileInfo::exists(sLegacyIniFile)) {
+            sIniFile = sLegacyIniFile;
+        }
+        pSettings = new QSettings(sIniFile, QSettings::IniFormat);
     }
 
 #ifdef QT_DEBUG
@@ -2649,7 +2654,7 @@ bool XOptions::isWritable()
     if (bIsNative) {
         pSettings = new QSettings;
     } else {
-        pSettings = new QSettings(qApp->applicationDirPath() + QDir::separator() + QString("%1").arg(m_sName), QSettings::IniFormat);
+        pSettings = new QSettings(getApplicationDataPath() + QDir::separator() + m_sName, QSettings::IniFormat);
     }
 
     bResult = pSettings->isWritable();
