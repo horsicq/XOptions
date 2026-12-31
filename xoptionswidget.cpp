@@ -28,6 +28,9 @@
 XOptionsWidget::XOptionsWidget(QWidget *pParent) : XShortcutsWidget(pParent), ui(new Ui::XOptionsWidget)
 {
     ui->setupUi(this);
+    connect(ui->comboBoxViewQss, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, [this](int) {
+        ui->comboBoxViewColorScheme->setEnabled(ui->comboBoxViewQss->currentData().toString().isEmpty());
+    });
 
     m_pParent = pParent;
     m_pOptions = nullptr;
@@ -183,6 +186,10 @@ void XOptionsWidget::save()
         m_pOptions->getComboBox(ui->comboBoxViewStyle, XOptions::ID_VIEW_STYLE);
     }
 
+    if (m_pOptions->isIDPresent(XOptions::ID_VIEW_COLORSCHEME)) {
+        m_pOptions->getComboBox(ui->comboBoxViewColorScheme, XOptions::ID_VIEW_COLORSCHEME);
+    }
+
     if (m_pOptions->isIDPresent(XOptions::ID_VIEW_QSS)) {
         m_pOptions->getComboBox(ui->comboBoxViewQss, XOptions::ID_VIEW_QSS);
     }
@@ -288,8 +295,15 @@ void XOptionsWidget::reload()
         ui->groupBoxViewStyle->hide();
     }
 
+    if (m_pOptions->isIDPresent(XOptions::ID_VIEW_COLORSCHEME)) {
+        m_pOptions->setComboBox(ui->comboBoxViewColorScheme, XOptions::ID_VIEW_COLORSCHEME);
+    } else {
+        ui->groupBoxViewColorScheme->hide();
+    }
+
     if (m_pOptions->isIDPresent(XOptions::ID_VIEW_QSS)) {
         m_pOptions->setComboBox(ui->comboBoxViewQss, XOptions::ID_VIEW_QSS);
+        ui->comboBoxViewColorScheme->setEnabled(ui->comboBoxViewQss->currentData().toString().isEmpty());
     } else {
         ui->groupBoxViewQss->hide();
     }

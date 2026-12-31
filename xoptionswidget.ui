@@ -150,6 +150,22 @@
              </widget>
             </item>
             <item>
+             <widget class="QGroupBox" name="groupBoxViewColorScheme">
+              <property name="title">
+               <string>Color scheme</string>
+              </property>
+              <layout class="QVBoxLayout" name="colorSchemeLayout">
+               <item>
+                <widget class="QComboBox" name="comboBoxViewColorScheme">
+                 <property name="toolTip">
+                  <string>Applies to the default design. Light and Dark use Fusion. Custom QSS themes take priority.</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
              <widget class="QGroupBox" name="groupBoxViewQss">
               <property name="title">
                <string notr="true">QSS</string>

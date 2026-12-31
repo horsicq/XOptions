@@ -401,7 +401,8 @@ public:
         ID_STRUCTS_PATH,
         ID_NU_LASTDIRECTORY,  // Using if ID_SAVELASTDIRECTORY
         ID_NU_RECENTFILES,    // Using if ID_SAVERECENTFILES
-        ID_FILE_SETENV
+        ID_FILE_SETENV,
+        ID_VIEW_COLORSCHEME
     };
 
     enum CONSOLE_OPTION_ID {
