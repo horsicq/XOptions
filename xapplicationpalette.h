@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Author: @AsoiX_S (Telegram)
+// Author: horsicq <horsicq@gmail.com>
 #ifndef XAPPLICATIONPALETTE_H
 #define XAPPLICATIONPALETTE_H
 
