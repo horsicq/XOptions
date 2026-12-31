@@ -19,6 +19,9 @@
  * SOFTWARE.
  */
 #include "xoptions.h"
+#ifdef QT_GUI_LIB
+#include "xapplicationpalette.h"
+#endif
 
 #include <QtGlobal>
 
@@ -171,6 +174,7 @@ XOptions::GROUPID XOptions::getGroupID(ID id)
     switch (id) {
         case ID_VIEW_STAYONTOP:
         case ID_VIEW_STYLE:
+        case ID_VIEW_COLORSCHEME:
         case ID_VIEW_QSS:
         case ID_VIEW_QSS_DATABASE_UPDATE_URL:
         case ID_VIEW_LANG:
@@ -749,6 +753,7 @@ QString XOptions::idToString(ID id)
         case ID_AUTHTOKEN: sResult = QString("AuthToken"); break;
         case ID_VIEW_STAYONTOP: sResult = QString("View/StayOnTop"); break;
         case ID_VIEW_STYLE: sResult = QString("View/Style"); break;
+        case ID_VIEW_COLORSCHEME: sResult = QString("View/ColorScheme"); break;
         case ID_VIEW_QSS: sResult = QString("View/Qss"); break;
         case ID_VIEW_QSS_DATABASE_UPDATE_URL: sResult = QString("View/Qss/Database/UpdateUrl"); break;
         case ID_VIEW_LANG: sResult = QString("View/Lang"); break;
@@ -1479,6 +1484,10 @@ void XOptions::setComboBox(QComboBox *pComboBox, XOptions::ID id)
             QString sRecord = listKeys.at(i);
             pComboBox->addItem(sRecord, sRecord);
         }
+    } else if (id == ID_VIEW_COLORSCHEME) {
+        pComboBox->addItem(tr("System"), "");
+        pComboBox->addItem(tr("Light"), "light");
+        pComboBox->addItem(tr("Dark"), "dark");
     } else if (id == ID_VIEW_LANG) {
         pComboBox->addItem("English", "");
         pComboBox->addItem("System", "System");
@@ -1852,7 +1861,11 @@ quint32 XOptions::iconTypeToUnicodeSymbol(ICONTYPE iconType)
 #ifdef QT_GUI_LIB
 void XOptions::adjustApplicationView(const QString &sTranslationName, XOptions *pOptions)
 {
-    if (pOptions->isIDPresent(XOptions::ID_VIEW_STYLE)) {
+    if (pOptions->isIDPresent(XOptions::ID_VIEW_COLORSCHEME)) {
+        static XApplicationPalette *palette = new XApplicationPalette(qApp);
+        const QString mode = pOptions->getValue(ID_VIEW_QSS).toString().isEmpty() ? pOptions->getValue(ID_VIEW_COLORSCHEME).toString() : QString();
+        palette->apply(mode, pOptions->getValue(ID_VIEW_STYLE).toString());
+    } else if (pOptions->isIDPresent(XOptions::ID_VIEW_STYLE)) {
         QString sStyle = pOptions->getValue(XOptions::ID_VIEW_STYLE).toString();
 
         if (!sStyle.isEmpty()) {
@@ -1891,6 +1904,7 @@ void XOptions::adjustApplicationView(const QString &sTranslationName, XOptions *
 
     if (pOptions->isIDPresent(XOptions::ID_VIEW_QSS)) {
         QString sQss = pOptions->getValue(XOptions::ID_VIEW_QSS).toString();
+        qApp->setStyleSheet(QString());
 
         if (!sQss.isEmpty()) {
             QString sQssFileName = convertPathName(QString("$data/qss/%1.qss").arg(sQss));

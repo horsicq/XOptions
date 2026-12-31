@@ -2,6 +2,7 @@ INCLUDEPATH += $$PWD
 DEPENDPATH += $$PWD
 
 HEADERS += \
+    $$PWD/xapplicationpalette.h \
     $$PWD/codecs/codec_cp437.h \
     $$PWD/xoptions.h \
     $$PWD/xthreadobject.h \
